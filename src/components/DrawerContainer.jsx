@@ -23,7 +23,7 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
           />
         </div>
       )}
-      <div className={`${showClose ? "mt-[18%]" : "mt-[2%]"} space-y-3 `}>
+      <div className={`${showClose ? "mt-[70px]" : "mt-[10px]"} space-y-3 `}>
         <div className={`bg-[#111] mx-4 justify-end flex  rounded-full p-2`}>
           <div
             className={`text-right truncate overflow-hidden whitespace-nowrap mr-2 text-white  grid place-items-center capitalize`}

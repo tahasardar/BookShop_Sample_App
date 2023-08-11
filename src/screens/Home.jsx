@@ -20,6 +20,7 @@ function Home() {
       .firestore()
       .collection("posts")
       .orderBy("timestamp", "desc")
+      .limit(25)
       .onSnapshot((snapshot) => {
         const fetchedData = snapshot.docs.map((doc) => {
           const ID = doc.id;

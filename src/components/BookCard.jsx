@@ -58,7 +58,7 @@ function BookCard({ title, author, img, id, genre, timestamp }) {
         <div
           className={`flex bg-white text-black px-2  py-0.5 rounded-full items-center space-x-1`}
         >
-          <BsFillBookmarkCheckFill size={20} />
+          <BsFillBookmarkCheckFill size={18} />
           <div className={`md:text-base text-sm`}>{saves}</div>
         </div>
         <div
