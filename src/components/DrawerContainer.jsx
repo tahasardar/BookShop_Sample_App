@@ -1,12 +1,17 @@
 import React, { memo } from "react";
 import { IoClose } from "react-icons/io5";
-import { BiSolidMessageSquareEdit, BiBookAlt } from "react-icons/bi";
+import { RiSettings3Fill } from "react-icons/ri";
+import {
+  BiSolidMessageSquareEdit,
+  BiBookAlt,
+  BiSolidBookAdd,
+} from "react-icons/bi";
 import { FaListCheck } from "react-icons/fa6";
 function DrawerContainer({ setIsDrawerShow, showClose = true }) {
   return (
     <div
       onClick={() => {}}
-      className={`h-full absolute  right-0 translate-x-0 bg-black lg:w-[30%] md:w-[40%] transition-all w-[80%] text-center`}
+      className={`h-full fixed  right-0 translate-x-0 bg-black lg:w-[30%] md:w-[40%] transition-all w-[80%] text-center`}
     >
       {showClose && (
         <div className={`absolute top-2 right-4`}>
@@ -53,6 +58,18 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
               <div>100</div>
             </div>
           </div>
+        </div>
+        <div
+          className={`p-4 mx-4 flex justify-end items-center space-x-2 px-4 rounded-full bg-[#111]`}
+        >
+          <div>بەلاڤکرنا پەرتووکە کێ</div>
+          <BiSolidBookAdd size={20} />
+        </div>
+        <div
+          className={`p-4 mx-4 flex justify-end items-center space-x-2 px-4 rounded-full bg-[#111]`}
+        >
+          <div>رێکخستن</div>
+          <RiSettings3Fill size={20} />
         </div>
       </div>
     </div>

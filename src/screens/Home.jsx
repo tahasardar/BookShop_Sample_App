@@ -61,12 +61,8 @@ function Home() {
             </div>
           </footer>
         </div>
-        <div className={`fixed right-0 w-full h-full`}>
-          <DrawerContainer
-            showClose={false}
-            setIsDrawerShow={setIsDrawerShow}
-          />
-        </div>
+
+        <DrawerContainer showClose={false} setIsDrawerShow={setIsDrawerShow} />
       </div>
 
       {isDrawerShow && (
