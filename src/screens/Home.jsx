@@ -1,8 +1,85 @@
-import React, { memo } from "react";
+import React, { memo, useState } from "react";
+import Header from "../components/Header";
+import SearchBox from "../components/SearchBox";
+
+import { MdReadMore } from "react-icons/md";
+import { GoFilter } from "react-icons/go";
+import BookCard from "../components/BookCard";
+import DrawerContainer from "../components/DrawerContainer";
 function Home() {
+  const [isDrawerShow, setIsDrawerShow] = useState(false);
+  const year = new Date().getFullYear();
   return (
-    <div>
-      <h1 className="text-yellow-200">home</h1>
+    <div className={`h-full`}>
+      <Header actionToggle={setIsDrawerShow} isDrawerShow={isDrawerShow} />
+      <div className={`flex-1  mt-2 md:hidden grid place-items-center `}>
+        <SearchBox width="80%" bg="bg-black w-[90%] p-1" />
+      </div>
+      <div className={`lg:flex`}>
+        <div className={`w-full md:mr-[30%]`}>
+          <div className={`flex items-center justify-between m-2`}>
+            <div
+              className={`px-4 py-2 bg-black flex items-center space-x-1 rounded-full`}
+            >
+              <div>رێزبەندی</div>
+              <GoFilter size={20} />
+            </div>
+            <div className={`flex items-center justify-between m-2`}>
+              <div
+                className={`px-4 py-2 bg-black flex items-center space-x-1 rounded-full`}
+              >
+                <div>دیتنا هەمیان</div>
+                <MdReadMore size={20} />
+              </div>
+            </div>
+          </div>
+          <div className={`grid gap-3 md:grid-cols-2 mx-2`}>
+            {Array(100)
+              .fill(5)
+              .map((e) => {
+                return <BookCard />;
+              })}
+          </div>
+          <footer>
+            <div
+              className={`bg-black p-3 mt-3 md:flex items-center justify-center text-center md:space-y-0 space-y-2 md:space-x-2 md:text-base text-sm`}
+            >
+              <div>
+                {" "}
+                &copy; کوپی رایت {year} -{" "}
+                <a target="_blank" href="https://instagtam.com/parezbookshop">
+                  پارێز
+                </a>
+              </div>
+              <div className={`md:flex hidden`}>|</div>
+              <div>
+                هاتیە پروگرام کرن ژ لایێ -{" "}
+                <a target="_blank" href="https://instagtam.com/taha._.sardar">
+                  طە سردار
+                </a>
+              </div>
+            </div>
+          </footer>
+        </div>
+        <div className={`fixed right-0 w-full h-full`}>
+          <DrawerContainer
+            showClose={false}
+            setIsDrawerShow={setIsDrawerShow}
+          />
+        </div>
+      </div>
+
+      {isDrawerShow && (
+        <div
+          style={{
+            height: "100%",
+          }}
+          className={`fixed backdrop-blur-lg w-screen clear-both   top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20
+        `}
+        >
+          <DrawerContainer setIsDrawerShow={setIsDrawerShow} />
+        </div>
+      )}
     </div>
   );
 }
