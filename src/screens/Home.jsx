@@ -6,11 +6,32 @@ import { MdReadMore } from "react-icons/md";
 import { GoFilter } from "react-icons/go";
 import { AiOutlineArrowUp } from "react-icons/ai";
 import BookCard from "../components/BookCard";
+import { firebase } from "../Firebase";
 import DrawerContainer from "../components/DrawerContainer";
 function Home() {
   const [isDrawerShow, setIsDrawerShow] = useState(false);
   const year = new Date().getFullYear();
+  const [searchData, setSearchData] = useState([]);
+  const [mainData, setMainData] = useState([]);
+  const [secondData, setSecondData] = useState([]);
   const [isVisible, setIsVisible] = useState(false);
+  useEffect(() => {
+    const unsubscribe = firebase
+      .firestore()
+      .collection("posts")
+      .orderBy("timestamp", "desc")
+      .onSnapshot((snapshot) => {
+        const fetchedData = snapshot.docs.map((doc) => {
+          const ID = doc.id;
+          const data = doc.data();
+          return { id: ID, ...data };
+        });
+        setMainData(fetchedData);
+        setSearchData(fetchedData);
+        setSecondData(fetchedData);
+      });
+    return () => unsubscribe();
+  }, []);
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 300) {
@@ -19,7 +40,6 @@ function Home() {
         setIsVisible(false);
       }
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -33,7 +53,7 @@ function Home() {
       </div>
 
       <div className={`lg:flex`}>
-        <div className={`w-full md:mr-[30%]`}>
+        <div className={`w-full lg:mr-[30%]`}>
           <div className={`flex items-center justify-between m-2`}>
             <div
               onClick={() => {
@@ -65,15 +85,21 @@ function Home() {
             </div>
           </div>
           <div className={`grid gap-3 md:grid-cols-2 mx-2`}>
-            {Array(25)
-              .fill(5)
-              .map((e) => {
-                return <BookCard />;
-              })}
+            {mainData.map((item, index) => {
+              const values = {
+                title: item.title,
+                img: item.img,
+                id: item.id,
+                author: item.author,
+                genre: item.genre,
+                timestamp: item.timestamp,
+              };
+              return <BookCard {...values} />;
+            })}
           </div>
-          <footer>
+          <footer className={`bottom-0 absolute left-0 lg:right-[30%] right-0`}>
             <div
-              className={`bg-black p-3 mt-3 md:flex items-center justify-center text-center md:space-y-0 space-y-2 md:space-x-2 md:text-base text-sm`}
+              className={`bg-black   p-3 mt-3 md:flex items-center justify-center text-center md:space-y-0 space-y-2 md:space-x-2 md:text-base text-sm`}
             >
               <div>
                 {" "}
@@ -92,8 +118,12 @@ function Home() {
             </div>
           </footer>
         </div>
-
-        <DrawerContainer showClose={false} setIsDrawerShow={setIsDrawerShow} />
+        <div className={`lg:block hidden`}>
+          <DrawerContainer
+            showClose={false}
+            setIsDrawerShow={setIsDrawerShow}
+          />
+        </div>
       </div>
 
       {isDrawerShow && (

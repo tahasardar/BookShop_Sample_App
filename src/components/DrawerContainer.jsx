@@ -46,7 +46,7 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
             alt="taha"
           />
         </div>
-        <div className={`mx-4 p-2 rounded-full  bg-[#111]`}>
+        <div className={`mx-4 rounded-full  bg-[#111]`}>
           <div className={`flex items-center space-x-2 p-2 justify-evenly`}>
             <div className={`items-center flex flex-col space-y-2 `}>
               <BiBookAlt />
