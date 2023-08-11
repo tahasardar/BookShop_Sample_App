@@ -14,7 +14,7 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
       className={`h-full fixed  right-0 translate-x-0 bg-black lg:w-[30%] md:w-[40%] transition-all w-[80%] text-center`}
     >
       {showClose && (
-        <div className={`absolute top-2 right-4`}>
+        <div className={`absolute top-2 bg-[#111] p-2 rounded-full right-4`}>
           <IoClose
             color="white"
             onClick={() => setIsDrawerShow(false)}
@@ -23,7 +23,7 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
           />
         </div>
       )}
-      <div className={`${showClose ? "mt-[12%]" : "mt-[2%]"} space-y-3 `}>
+      <div className={`${showClose ? "mt-[18%]" : "mt-[2%]"} space-y-3 `}>
         <div className={`bg-[#111] mx-4 justify-end flex  rounded-full p-2`}>
           <div
             className={`text-right truncate overflow-hidden whitespace-nowrap mr-2 text-white  grid place-items-center capitalize`}
@@ -31,9 +31,9 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
             <div className={`space-y-2`}>
               <div className={`flex justify-end items-center space-x-2`}>
                 <BiSolidMessageSquareEdit size={20} />
-                <div>طە سردار</div>
+                <div className={`md:text-base text-sm`}>طە سردار</div>
               </div>
-              <p>tahamziri69@gmail.com</p>
+              <p className={`md:text-base text-sm`}>tahamziri69@gmail.com</p>
             </div>
           </div>
           <img
@@ -50,25 +50,25 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
           <div className={`flex items-center space-x-2 p-2 justify-evenly`}>
             <div className={`items-center flex flex-col space-y-2 `}>
               <BiBookAlt />
-              <div>100</div>
+              <div className={`md:text-base text-sm`}>100</div>
             </div>
             <div>|</div>
             <div className={`items-center flex flex-col space-y-2 `}>
               <FaListCheck />
-              <div>100</div>
+              <div className={`md:text-base text-sm`}>100</div>
             </div>
           </div>
         </div>
         <div
           className={`p-4 mx-4 flex justify-end items-center space-x-2 px-4 rounded-full bg-[#111]`}
         >
-          <div>بەلاڤکرنا پەرتووکە کێ</div>
+          <div className={`md:text-base text-sm`}>بەلاڤکرنا پەرتووکە کێ</div>
           <BiSolidBookAdd size={20} />
         </div>
         <div
           className={`p-4 mx-4 flex justify-end items-center space-x-2 px-4 rounded-full bg-[#111]`}
         >
-          <div>رێکخستن</div>
+          <div className={`md:text-base text-sm`}>رێکخستن</div>
           <RiSettings3Fill size={20} />
         </div>
       </div>

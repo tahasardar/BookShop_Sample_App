@@ -1,40 +1,71 @@
-import React, { memo, useState } from "react";
+import React, { memo, useState, useEffect } from "react";
 import Header from "../components/Header";
 import SearchBox from "../components/SearchBox";
 
 import { MdReadMore } from "react-icons/md";
 import { GoFilter } from "react-icons/go";
+import { AiOutlineArrowUp } from "react-icons/ai";
 import BookCard from "../components/BookCard";
 import DrawerContainer from "../components/DrawerContainer";
 function Home() {
   const [isDrawerShow, setIsDrawerShow] = useState(false);
   const year = new Date().getFullYear();
+  const [isVisible, setIsVisible] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 300) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
   return (
     <div className={`h-full`}>
       <Header actionToggle={setIsDrawerShow} isDrawerShow={isDrawerShow} />
-      <div className={`flex-1  mt-2 md:hidden grid place-items-center `}>
+      <div className={`flex-1 mt-2 md:hidden grid place-items-center `}>
         <SearchBox width="80%" bg="bg-black w-[90%] p-1" />
       </div>
+
       <div className={`lg:flex`}>
         <div className={`w-full md:mr-[30%]`}>
           <div className={`flex items-center justify-between m-2`}>
             <div
+              onClick={() => {
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                });
+              }}
+              id="top"
+              className={`p-2 active:scale-90  ${
+                isVisible ? "block" : "hidden"
+              }  bg-black rounded-full bottom-3 lg:right-[32%] right-3 border border-white fixed  `}
+            >
+              <AiOutlineArrowUp size={25} />
+            </div>
+            <div
               className={`px-4 py-2 bg-black flex items-center space-x-1 rounded-full`}
             >
-              <div>رێزبەندی</div>
+              <div className={`md:text-base text-sm`}>رێزبەندی</div>
               <GoFilter size={20} />
             </div>
             <div className={`flex items-center justify-between m-2`}>
               <div
                 className={`px-4 py-2 bg-black flex items-center space-x-1 rounded-full`}
               >
-                <div>دیتنا هەمیان</div>
+                <div className={`md:text-base text-sm`}>دیتنا هەمیان</div>
                 <MdReadMore size={20} />
               </div>
             </div>
           </div>
           <div className={`grid gap-3 md:grid-cols-2 mx-2`}>
-            {Array(100)
+            {Array(25)
               .fill(5)
               .map((e) => {
                 return <BookCard />;

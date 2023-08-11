@@ -10,7 +10,7 @@ function SearchBox({ width = "50%", bg = "bg-[#111]" }) {
       </div>
       <div className={`flex-1 mr-[30px]`}>
         <input
-          className={` text-white  w-full  bg-transparent text-right px-4 py-2 rounded-full`}
+          className={` text-white md:text-base text-sm  w-full  bg-transparent text-right px-4 py-2 rounded-full`}
           type="text"
           placeholder="لێگەریان"
         />
