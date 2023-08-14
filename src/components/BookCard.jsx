@@ -4,9 +4,12 @@ import { BiSolidStar, BiTime, BiSolidCommentDetail } from "react-icons/bi";
 import { AiFillHeart } from "react-icons/ai";
 import { BsFillBookmarkCheckFill } from "react-icons/bs";
 import { MdLabel } from "react-icons/md";
+
 import { firebase } from "../Firebase";
 import { currentTime } from "../functions/currentTime";
+import { useNavigate } from "react-router-dom";
 function BookCard({ title, author, img, id, genre, timestamp }) {
+  const nav = useNavigate();
   const [comments, setcomments] = useState([]);
   const [likes, setLikes] = useState(0);
   const [saves, setSaves] = useState(0);
@@ -45,7 +48,10 @@ function BookCard({ title, author, img, id, genre, timestamp }) {
     return () => clearInterval(interval);
   }, []);
   return (
-    <div className={`flex rounded-3xl bg-black items-center justify-between`}>
+    <div
+      onClick={() => nav(`/book_details?id=${id}`)}
+      className={`flex rounded-3xl cursor-pointer bg-black items-center justify-between`}
+    >
       <div
         className={` h-[90%] p-2 mx-2 rounded-full flex flex-col justify-between`}
       >
