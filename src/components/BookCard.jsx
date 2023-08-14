@@ -8,6 +8,7 @@ import { MdLabel } from "react-icons/md";
 import { firebase } from "../Firebase";
 import { currentTime } from "../functions/currentTime";
 import { useNavigate } from "react-router-dom";
+import { getBookRates } from "../functions/getBookrates";
 function BookCard({ title, author, img, id, genre, timestamp }) {
   const nav = useNavigate();
   const [comments, setcomments] = useState([]);
@@ -40,6 +41,7 @@ function BookCard({ title, author, img, id, genre, timestamp }) {
       .onSnapshot((snapshot) => {
         setLikes(snapshot.size);
       });
+    getBookRates(id, setRates);
   }, []);
   useEffect(() => {
     const interval = setInterval(() => {
@@ -82,7 +84,7 @@ function BookCard({ title, author, img, id, genre, timestamp }) {
             <BsFillPersonFill size={20} />
           </div>
           <div className={`flex justify-end items-center space-x-2`}>
-            <div className={`md:text-base text-sm`}>{`2/5`}</div>
+            <div className={`md:text-base text-sm`}>{rates} / 5</div>
             <BiSolidStar color="gold" size={20} />
           </div>
           <div className={`flex justify-end items-center space-x-2`}>

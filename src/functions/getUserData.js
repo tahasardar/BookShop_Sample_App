@@ -1,7 +1,5 @@
 import { firebase } from "../Firebase";
-import { getUserID } from "./getUserID";
-export async function getUserData(setUserData) {
-  const userId = await getUserID();
+export async function getUserData(setUserData, userId) {
   const unsubscribe = firebase
     .firestore()
     .collection("users")

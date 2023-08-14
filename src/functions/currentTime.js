@@ -15,7 +15,7 @@ export function currentTime(timestampInMillis) {
     const difference = Math.floor(timeDifferenceInSeconds / duration);
 
     if (difference >= 1) {
-      return `بەری ${difference}  ${difference > 1 ? unit + "ا" : ""}`;
+      return `بەری ${difference}  ${difference > 1 ? unit + "ا" : unit + ""}`;
     }
   }
 

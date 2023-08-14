@@ -4,6 +4,9 @@ import { RiSettings3Fill } from "react-icons/ri";
 import { MdAccountCircle } from "react-icons/md";
 import { HiLogin } from "react-icons/hi";
 import { PiSignOutFill } from "react-icons/pi";
+import { FaBook } from "react-icons/fa";
+import { BsBookmarkFill } from "react-icons/bs";
+
 import { BiBookAlt, BiSolidBookAdd } from "react-icons/bi";
 import { FaListCheck } from "react-icons/fa6";
 import { firebase } from "../Firebase";
@@ -13,11 +16,13 @@ import { MainContext } from "../context/mainContext";
 import LogoType from "./LogoType";
 import getNumberOfBooks from "../functions/getNumberOfBooks";
 import { formatNumber } from "../functions/formatNumber";
+import { getUserSaves } from "../functions/getUserSaves";
 function DrawerContainer({ setIsDrawerShow, showClose = true }) {
   const nav = useNavigate();
   const [isUser, setIsUser] = useState(false);
   const { userData } = useContext(MainContext);
   const [NumberOfBooks, setNumberOfBooks] = useState(0);
+  const [numberOfSaves, setNumberOfSaves] = useState(0);
   useEffect(() => {
     firebase.auth().onAuthStateChanged((user) => {
       if (user) {
@@ -29,7 +34,9 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
   }, []);
   useEffect(() => {
     getNumberOfBooks(setNumberOfBooks);
+    getUserSaves(userData?.id, setNumberOfSaves);
   }, [isUser]);
+
   return (
     <div
       onClick={() => {}}
@@ -53,7 +60,7 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
             >
               <div className={`space-y-2`}>
                 <div className={`flex justify-end items-center space-x-2`}>
-                  <LogoType size={20} />
+                  <LogoType type={userData.type} size={20} />
                   <div className={`md:text-base text-sm`}>
                     {userData.fullname}
                   </div>
@@ -73,33 +80,47 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
               alt="taha"
             />
           </div>
-          <div className={`mx-4 rounded-full  bg-[#111]`}>
-            <div className={`flex items-center space-x-2 p-2 justify-evenly`}>
-              <div className={`items-center flex flex-col space-y-2 `}>
-                <BiBookAlt />
-                <div className={`md:text-base text-sm`}>
-                  {formatNumber(NumberOfBooks)}
+          {userData.type === "وەرگێر" || userData.type === "نڤیسەر" ? (
+            <div className={`mx-4 rounded-full  bg-[#111]`}>
+              <div className={`flex items-center space-x-2 p-2 justify-evenly`}>
+                <div className={`items-center flex flex-col space-y-2 `}>
+                  <FaBook />
+                  <div className={`md:text-base text-sm`}>
+                    {formatNumber(NumberOfBooks)}
+                  </div>
+                </div>
+                <div>|</div>
+                <div className={`items-center flex flex-col space-y-2 `}>
+                  <BsBookmarkFill />
+                  <div className={`md:text-base text-sm`}>
+                    {formatNumber(numberOfSaves)}
+                  </div>
                 </div>
               </div>
-              <div>|</div>
-              <div className={`items-center flex flex-col space-y-2 `}>
-                <FaListCheck />
-                <div className={`md:text-base text-sm`}>100</div>
-              </div>
             </div>
-          </div>
+          ) : (
+            <div
+              className={`p-4 mx-4 flex md:text-base text-sm justify-end items-center space-x-2 px-4 rounded-full bg-[#111]`}
+            >
+              <div>پەرتووکێت سەیڤکری</div>
+              <BsBookmarkFill />
+            </div>
+          )}
+          {(userData.type === "وەرگێر" || userData.type === "نڤیسەر") && (
+            <div
+              className={`p-4 mx-4 flex justify-end items-center space-x-2 px-4 rounded-full bg-[#111]`}
+            >
+              <div className={`md:text-base text-sm`}>
+                بەلاڤکرنا پەرتووکە کێ
+              </div>
+              <BiSolidBookAdd size={20} />
+            </div>
+          )}
           <div
-            className={`p-4 mx-4 flex justify-end items-center space-x-2 px-4 rounded-full bg-[#111]`}
-          >
-            <div className={`md:text-base text-sm`}>بەلاڤکرنا پەرتووکە کێ</div>
-            <BiSolidBookAdd size={20} />
-          </div>
-          <div
+            onClick={logout}
             className={`p-4 mx-4 flex active:scale-95 justify-end items-center space-x-2 px-4 rounded-full bg-[#111]`}
           >
-            <div onClick={logout} className={`md:text-base  text-sm`}>
-              دەرکەفتن ژ هژمارێ
-            </div>
+            <div className={`md:text-base  text-sm`}>دەرکەفتن ژ هژمارێ</div>
             <PiSignOutFill size={20} />
           </div>
           <div
@@ -113,29 +134,21 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
       {!isUser && (
         <div className={`${showClose ? "mt-[70px]" : "mt-[10px]"} space-y-3 `}>
           <div
+            onClick={() => {
+              nav("/login");
+            }}
             className={`p-4 mx-4  flex active:scale-95 justify-center items-center space-x-2 px-4 rounded-full bg-[#111]`}
           >
-            <div
-              onClick={() => {
-                nav("/login");
-              }}
-              className={`md:text-base  text-sm`}
-            >
-              چوونە ژوور
-            </div>
+            <div className={`md:text-base  text-sm`}>چوونە ژوور</div>
             <HiLogin size={20} />
           </div>
           <div
+            onClick={() => {
+              nav("/register");
+            }}
             className={`p-4 mx-4 flex active:scale-95 justify-center items-center space-x-2 px-4 rounded-full bg-[#111]`}
           >
-            <div
-              onClick={() => {
-                nav("/register");
-              }}
-              className={`md:text-base  text-sm`}
-            >
-              دروستکرنا هژمارەکێ
-            </div>
+            <div className={`md:text-base  text-sm`}>دروستکرنا هژمارەکێ</div>
             <MdAccountCircle size={20} />
           </div>
         </div>

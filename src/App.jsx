@@ -11,9 +11,9 @@ import { getUserData } from "./functions/getUserData";
 export default function App() {
   const [userData, setUserData] = useState();
   useEffect(() => {
-    function getUserStuffReady() {
-      const finalUserData = getUserData(setUserData);
-      setUserData(finalUserData);
+    async function getUserStuffReady() {
+      const userId = await getUserID();
+      getUserData(setUserData, userId);
     }
     getUserStuffReady();
   }, []);

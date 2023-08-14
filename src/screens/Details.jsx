@@ -5,10 +5,13 @@ import Header from "../components/Header";
 import { AiOutlineComment } from "react-icons/ai";
 import { IoIosArrowBack } from "react-icons/io";
 import { currentTime } from "../functions/currentTime";
-import { AiFillHeart } from "react-icons/ai";
-import { BsBookmarkFill } from "react-icons/bs";
-import { BiTime } from "react-icons/bi";
-import { LuMoreHorizontal } from "react-icons/lu";
+import { firebase } from "../Firebase";
+import { IoSend } from "react-icons/io5";
+import CommentCard from "../components/CommentCard";
+import { PostCommemt } from "../functions/PostComment";
+import LikeButton from "../components/LikeButton";
+import SaveButton from "../components/SaveButton";
+import HandleStar from "../components/HandleStar";
 
 function Details() {
   const location = useLocation();
@@ -16,7 +19,8 @@ function Details() {
   const questyParams = new URLSearchParams(location.search);
   const postId = questyParams.get("id");
   const [postData, setPostData] = useState([]);
-  const [title, settitle] = useState("...چاڤەرێبە");
+  const title = "...چاڤەرێبە";
+  const [msg, setMsg] = useState("");
   const [isDrawerShow, setIsDrawerShow] = useState(false);
 
   useEffect(() => {
@@ -55,18 +59,8 @@ function Details() {
           <div
             className={`bg-[#121212] md:text-base text-sm  justify-between items-center flex   rounded-full px-4 py-2`}
           >
-            <div
-              className={`flex items-center bg-black px-4 py-2 rounded-full space-x-2`}
-            >
-              <BsBookmarkFill size={15} />
-              <div>111</div>
-            </div>
-            <div
-              className={`flex items-center bg-black px-4 py-2 rounded-full space-x-2`}
-            >
-              <div>111</div>
-              <AiFillHeart size={20} />
-            </div>
+            <SaveButton postId={postData.id} />
+            <LikeButton postId={postData.id} />
           </div>
           <div className={`bg-[#121212]  rounded-2xl p-2`}>
             <div
@@ -114,11 +108,14 @@ function Details() {
             </div>
             <div className={`text-center p-2 leading-7`}>{postData.desc}</div>
           </div>
+          <div className={`bg-[#121212] flex justify-center p-2 rounded-2xl`}>
+            <HandleStar postId={postData.id} />
+          </div>
         </div>
         {/* comments */}
         <div
           className={`bg-black lg:fixed lg:right-0 lg:top-[50px] 
-          lg:bottom-0 overflow-y-scroll rounded-3xl lg:rounded-none lg:w-[30%] lg:m-0 mx-4 p-4`}
+          lg:bottom-0 overflow-y-auto rounded-3xl lg:rounded-none lg:w-[30%] lg:m-0 mx-4 p-4`}
         >
           <div
             className={`flex items-center md:text-base text-sm justify-end space-x-2`}
@@ -126,43 +123,30 @@ function Details() {
             <div>کومێنت</div>
             <AiOutlineComment size={20} />
           </div>
-          <div className={`mt-3  space-y-2`}>
-            {Array(20)
-              .fill(0)
-              .map((i) => {
-                return (
-                  <div
-                    className={`bg-[#121212] md:text-base text-sm w-full   rounded-2xl p-2`}
-                  >
-                    <div className={`flex justify-end space-x-2`}>
-                      <div
-                        className={`space-y-1 justify-evenly flex flex-col text-right`}
-                      >
-                        <div>طە سردار</div>
-                        <div className={`text-right leading-7`}>
-                          دەست خوش بو ڤێ پەرتووکێ
-                        </div>
-                      </div>
-                      <img
-                        className={`w-16 h-16 rounded-full`}
-                        src={"https://i.ibb.co/xFL6bkF/IMG-20230707-010405.jpg"}
-                        alt=""
-                      />
-                    </div>
-                    <div
-                      className={`flex flex-row  justify-between mt-2 items-center w-full text-[12px] `}
-                    >
-                      <div className={`flex space-x-2 items-center`}>
-                        <BiTime size={15} />
-                        <div>بەری ٢٠ روژا</div>
-                      </div>
-                      <div className={`cursor-pointer mr-2`}>
-                        <LuMoreHorizontal size={20} />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+          {firebase.auth().currentUser && (
+            <div className={`m-3`}>
+              <textarea
+                onChange={(e) => setMsg(e.target.value)}
+                className={`w-full focus:outline-0 p-2 text-right rounded-2xl  bg-[#121212]`}
+                cols="10"
+                value={msg}
+                placeholder="کومێنتێ ل ڤێرە بنڤیسە"
+                rows="5"
+              ></textarea>
+              <div className={`flex justify-end `}>
+                <div
+                  onClick={() => PostCommemt(postData.id, setMsg, msg)}
+                  className={`inline-block active:scale-95 ${
+                    !msg && "pointer-events-none"
+                  } p-2 bg-[#121212] rounded-full`}
+                >
+                  <IoSend />
+                </div>
+              </div>
+            </div>
+          )}
+          <div className={`mt-2  space-y-2`}>
+            {<CommentCard data={postData} />}
           </div>
         </div>
       </div>

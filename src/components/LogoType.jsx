@@ -4,9 +4,8 @@ import { MdOutlineTranslate } from "react-icons/md";
 import { RiEdit2Fill } from "react-icons/ri";
 import { BiSolidBookReader } from "react-icons/bi";
 import { MainContext } from "../context/mainContext";
-export default function LogoType({ size }) {
-  const { userData } = useContext(MainContext);
-  switch (userData.type) {
+export default function LogoType({ size, type }) {
+  switch (type) {
     case "نڤیسەر":
       return <RiEdit2Fill size={size} />;
     case "وەرگێر":
