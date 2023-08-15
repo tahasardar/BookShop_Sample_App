@@ -20,11 +20,9 @@ function Register() {
   const disable = !password || !email || !fullname || !accountType || !target;
   const nav = useNavigate();
   useEffect(() => {
-    firebase.auth().onAuthStateChanged((user) => {
-      if (user) {
-        nav("/");
-      }
-    });
+    if (firebase.auth().currentUser) {
+      nav("/");
+    }
   }, []);
   async function handleRegister() {
     if (fullname.length > 15) {
