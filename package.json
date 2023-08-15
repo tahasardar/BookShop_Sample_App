@@ -11,13 +11,14 @@
         "react": "^18.2.0",
         "react-dom": "^18.2.0",
         "react-icons": "^4.10.1",
+        "react-image-crop": "^10.1.5",
         "react-router-dom": "^6.15.0",
         "react-scripts": "5.0.1",
         "uglify-js": "^3.17.4",
         "web-vitals": "^2.1.4"
     },
     "scripts": {
-        "start": "react-scripts start && node uglify.js",
+        "start": "react-scripts start",
         "build": "react-scripts build && node uglify.js",
         "test": "react-scripts test",
         "eject": "react-scripts eject"

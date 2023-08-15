@@ -23,14 +23,14 @@ function CommentItem({ item }) {
       <div className={`flex justify-end space-x-2`}>
         <div className={`space-y-1 justify-evenly flex flex-col text-right`}>
           <div className={`flex items-center space-x-2 justify-end`}>
-            <LogoType type={commentUserData.type} size={20} />
-            <div>{commentUserData.fullname}</div>
+            <LogoType type={commentUserData?.type} size={20} />
+            <div>{commentUserData?.fullname}</div>
           </div>
           <div className={`text-right leading-7 ml-4`}>{item.msg}</div>
         </div>
         <img
           className={`w-16 h-16 rounded-full`}
-          src={commentUserData.img}
+          src={commentUserData?.img}
           alt=""
         />
       </div>

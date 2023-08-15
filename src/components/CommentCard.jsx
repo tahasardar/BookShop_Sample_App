@@ -24,7 +24,7 @@ function CommentCard({ data }) {
     return () => unsubscribe();
   }, [isload]);
   if (!isload) {
-    return <div>Loading....</div>;
+    return <div className={`text-center`}>...چاڤەرێبە</div>;
   }
   if (commentData.length === 0) {
     return <div className="text-center">چ کومێنت نە هاتنە دیتن</div>;

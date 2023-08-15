@@ -9,7 +9,7 @@ function Input({ icon, type, placeholder, eyeIcon, setOnChange }) {
       <input
         onChange={(e) => setOnChange(e.target.value)}
         type={type}
-        className={`p-2 bg-transparent`}
+        className={`p-2 w-full bg-transparent`}
         placeholder={placeholder}
       />
       {eyeIcon}
