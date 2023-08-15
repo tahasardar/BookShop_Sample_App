@@ -117,7 +117,13 @@ function Home() {
           className={`fixed backdrop-blur-lg w-screen clear-both   top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20
         `}
         >
-          <DrawerContainer setIsDrawerShow={setIsDrawerShow} />
+          <DrawerContainer
+            ActionLogout={() => {
+              setShowModal(true);
+              setIsDrawerShow(false);
+            }}
+            setIsDrawerShow={setIsDrawerShow}
+          />
         </div>
       )}
     </div>
