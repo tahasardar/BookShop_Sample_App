@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useState } from "react";
+import React, { memo, useEffect, useLayoutEffect, useState } from "react";
 import Input from "../components/Input";
 import { BsFillPersonFill } from "react-icons/bs";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
@@ -6,35 +6,55 @@ import { MdEmail, MdOutlinePassword } from "react-icons/md";
 import { firebase } from "../Firebase";
 import { ValidateEmail } from "../functions/ValidateEmail";
 import { useNavigate } from "react-router-dom";
+import Modal from "../components/Modal";
+import Loading from "../components/Loading";
+import { isEnglishName } from "../functions/isEnglish";
+import { removeAllSymbols } from "../functions/removeallsymobls";
 function Register() {
   const [fullname, setFullname] = useState("");
   const [email, setEmail] = useState("");
   const [type, setType] = useState("password");
   const [password, setPassword] = useState("");
+  const [showLoading, setShowLoading] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [msg, setMsg] = useState("");
   const [target, setTarget] = useState();
   const [previewImgUrl, setPreviewImgUrl] = useState(
     "https://i.ibb.co/vPHqR8d/profile-user.png"
   );
   const [isSecure, setIsSecure] = useState(true);
   const [accountType, setAccountType] = useState("");
-  const disable = !password || !email || !fullname || !accountType || !target;
+  const disable = !password || !email || !fullname || !target;
   const nav = useNavigate();
   useEffect(() => {
-    if (firebase.auth().currentUser) {
-      nav("/");
-    }
+    firebase.auth().onAuthStateChanged((user) => {
+      user && nav("/");
+    });
   }, []);
   async function handleRegister() {
+    setShowLoading(true);
+    if (isEnglishName(fullname)) {
+      setMsg("ناڤێ خو ب کوردی بنڤیسە");
+      setShowModal(true);
+      setShowLoading(false);
+      return;
+    }
     if (fullname.length > 15) {
-      alert("name must less than 15");
+      setMsg("پێتڤیا ناڤ ژ 15 پیتا کێمتربیت");
+      setShowModal(true);
+      setShowLoading(false);
       return;
     }
     if (!ValidateEmail(email)) {
-      alert("enter a correct email-address");
+      setMsg("ئیمێلەکێ دروست بدانە");
+      setShowModal(true);
+      setShowLoading(false);
       return;
     }
-    if (password.length < 5) {
-      alert("password must not less than 5 character");
+    if (password.length < 6) {
+      setMsg("نابیت پاسورد کێمتر بیت ژ 6 پیتان");
+      setShowModal(true);
+      setShowLoading(false);
       return;
     }
     const auth = firebase.auth();
@@ -42,15 +62,17 @@ function Register() {
     const timestamp = Date.now().toString();
     const res = await auth.fetchSignInMethodsForEmail(email.trim());
     if (res.length > 0) {
-      alert("this email is already registred");
+      setMsg("ئەڤ ئیمێلە بەری نوکە یێ هاتیە بکارئینان");
+      setShowModal(true);
+      setShowLoading(false);
       return;
     }
+    const finalURl = await handleImageUpload(target);
     const credential = await auth.createUserWithEmailAndPassword(
       email.trim(),
       password.trim()
     );
     const userid = credential.user.uid;
-    const finalURl = await handleImageUpload(target, userid);
     await userCollection.doc(userid).set({
       fullname: fullname,
       type:
@@ -65,17 +87,21 @@ function Register() {
     });
     await firebase.auth().currentUser.sendEmailVerification();
   }
-  async function handleImageUpload(e, id) {
+  async function handleImageUpload(e) {
     try {
       const file = e.target.files[0];
       const fileNameParts = file.name.split(".");
       const fileExtension =
         fileNameParts[fileNameParts.length - 1].toLowerCase();
-      const storageRef = firebase.storage().ref().child("userPhotos").child(id);
-      const imageRef = storageRef.child(`${id}.${fileExtension}`);
+
+      const storageRef = firebase
+        .storage()
+        .ref()
+        .child("userPhotos")
+        .child(email);
+      const imageRef = storageRef.child(`${file.name}.${fileExtension}`);
       const res = await imageRef.put(file);
       const url = await res.ref.getDownloadURL();
-      alert("upload success");
       return url.trim();
     } catch (error) {
       alert("An error occurred: " + error.message);
@@ -92,6 +118,8 @@ function Register() {
   }
   return (
     <div className={`flex flex-col lg:mx-52 space-y-3 m-6`}>
+      <Loading isShow={showLoading} />
+      <Modal isShow={showModal} onCloseAction={setShowModal} msg={msg} />
       <div className={`md:text-2xl text-lg text-center`}>تومارکرن</div>
       <div className={`w-full flex items-center justify-center`}>
         <img

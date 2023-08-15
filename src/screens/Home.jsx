@@ -9,10 +9,13 @@ import BookCard from "../components/BookCard";
 import { firebase } from "../Firebase";
 import DrawerContainer from "../components/DrawerContainer";
 import Footer from "../components/Footer";
+import ConfirmationModal from "../components/ConfirmationModal";
+import { logout } from "../functions/logout";
 function Home() {
   const [isDrawerShow, setIsDrawerShow] = useState(false);
   const year = new Date().getFullYear();
   const [searchData, setSearchData] = useState([]);
+  const [showModal, setShowModal] = useState(false);
   const [mainData, setMainData] = useState([]);
   const [secondData, setSecondData] = useState([]);
   const [isVisible, setIsVisible] = useState(false);
@@ -50,6 +53,15 @@ function Home() {
   }, []);
   return (
     <div className={`h-full`}>
+      <ConfirmationModal
+        YesAction={() => {
+          logout();
+          setShowModal(false);
+        }}
+        isShow={showModal}
+        CancleAction={setShowModal}
+        title={"ئەرێ تو یێ پشت راستی ژ هژمارا خو بدەرکەڤی؟"}
+      />
       <Header actionToggle={setIsDrawerShow} isDrawerShow={isDrawerShow} />
       <div className={`flex-1 mt-2 md:hidden grid place-items-center `}>
         <SearchBox width="80%" bg="bg-black w-[90%] p-1" />
@@ -72,20 +84,6 @@ function Home() {
             >
               <AiOutlineArrowUp size={25} />
             </div>
-            <div
-              className={`px-4 py-2 bg-black flex items-center space-x-1 rounded-full`}
-            >
-              <div className={`md:text-base text-sm`}>رێزبەندی</div>
-              <GoFilter size={20} />
-            </div>
-            <div className={`flex items-center justify-between m-2`}>
-              <div
-                className={`px-4 py-2 bg-black flex items-center space-x-1 rounded-full`}
-              >
-                <div className={`md:text-base text-sm`}>دیتنا هەمیان</div>
-                <MdReadMore size={20} />
-              </div>
-            </div>
           </div>
           <div className={`grid gap-3 md:grid-cols-2 mx-2`}>
             {mainData.map((item, index) => {
@@ -105,6 +103,7 @@ function Home() {
         <div className={`lg:block hidden`}>
           <DrawerContainer
             showClose={false}
+            ActionLogout={() => setShowModal(true)}
             setIsDrawerShow={setIsDrawerShow}
           />
         </div>

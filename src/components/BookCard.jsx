@@ -97,7 +97,11 @@ function BookCard({ title, author, img, id, genre, timestamp }) {
           </div>
         </div>
         <div className={`m-2`}>
-          <img src={img} alt="" className={`w-32 h-full rounded-2xl`} />
+          <img
+            src={img}
+            alt=""
+            className={`w-32 shadow-md border border-[#3a3a3a] h-full rounded-2xl`}
+          />
         </div>
       </div>
     </div>

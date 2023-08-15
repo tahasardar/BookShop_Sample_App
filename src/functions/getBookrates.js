@@ -14,7 +14,7 @@ export async function getBookRates(postId, setRates) {
       fetchedData.forEach((item) => {
         num += item.number;
       });
-      setRates(num / snap.size);
+      setRates(num / snap?.size || 0);
     });
   return () => unsub();
 }

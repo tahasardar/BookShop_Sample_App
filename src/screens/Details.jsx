@@ -12,6 +12,7 @@ import { PostCommemt } from "../functions/PostComment";
 import LikeButton from "../components/LikeButton";
 import SaveButton from "../components/SaveButton";
 import HandleStar from "../components/HandleStar";
+import Modal from "../components/Modal";
 
 function Details() {
   const location = useLocation();
@@ -21,16 +22,33 @@ function Details() {
   const [postData, setPostData] = useState([]);
   const title = "...چاڤەرێبە";
   const [msg, setMsg] = useState("");
+  const [showModal, setShowModal] = useState(false);
+  const [modalMsg, setModalMsg] = useState("");
   const [isDrawerShow, setIsDrawerShow] = useState(false);
-
   useEffect(() => {
     getSpecifiecPostData(setPostData, postId);
   }, []);
   useEffect(() => {
     document.title = postData?.title || title;
   }, [postData]);
+  async function handlePostComment() {
+    const isVerifyEmail = firebase.auth().currentUser.emailVerified;
+    if (isVerifyEmail) {
+      PostCommemt(postData.id, setMsg, msg);
+    } else {
+      setModalMsg(
+        "یا پێتڤیە تو ئیمیڵی خو پشت راستبکە د جهێ نامێت جیمێلی دا پاشی تو دێ شی کومێنتا بەلاڤکەی"
+      );
+      setShowModal(true);
+      setMsg("");
+      try {
+        await firebase.auth().currentUser.sendEmailVerification();
+      } catch (error) {}
+    }
+  }
   return (
     <div className={`h-full w-full `}>
+      <Modal isShow={showModal} onCloseAction={setShowModal} msg={modalMsg} />
       <Header actionToggle={setIsDrawerShow} isDrawerShow={isDrawerShow} />
       <div className={` lg:space-y-0 space-y-3   w-full my-4`}>
         <div
@@ -69,25 +87,25 @@ function Details() {
               <div className={`flex space-x-2 justify-end items-center`}>
                 <div className={``}>{postData.title}</div>
                 <div className={`bg-black text-white p-2 rounded-full`}>
-                  : ناڤێ پەرتووکێ
+                  ناڤێ پەرتووکێ
                 </div>
               </div>
               <div className={`flex space-x-2 justify-end items-center`}>
                 <div className={``}>{postData.author}</div>
                 <div className={`bg-black text-white p-2 rounded-full`}>
-                  : کەسێ بەلاڤکری
+                  کەسێ بەلاڤکری
                 </div>
               </div>
               <div className={`flex space-x-2 justify-end items-center`}>
                 <div className={``}>{postData.author}</div>
                 <div className={`bg-black text-white p-2 rounded-full`}>
-                  : خاوەنی پەرتووک
+                  خاوەنی پەرتووک
                 </div>
               </div>
               <div className={`flex space-x-2 justify-end items-center`}>
                 <div className={``}>{postData.genre}</div>
                 <div className={`bg-black text-white p-2 rounded-full`}>
-                  : جۆرێ پەرتووکێ
+                  جۆرێ پەرتووکێ
                 </div>
               </div>
               <div className={`flex space-x-2 justify-end items-center`}>
@@ -95,7 +113,7 @@ function Details() {
                   {currentTime(Number(postData.timestamp))}
                 </div>
                 <div className={`bg-black text-white p-2 rounded-full`}>
-                  : دەمێ بەلاڤکرنێ
+                  دەمێ بەلاڤکرنێ
                 </div>
               </div>
             </div>
@@ -135,7 +153,7 @@ function Details() {
               ></textarea>
               <div className={`flex justify-end `}>
                 <div
-                  onClick={() => PostCommemt(postData.id, setMsg, msg)}
+                  onClick={handlePostComment}
                   className={`inline-block active:scale-95 ${
                     !msg && "pointer-events-none"
                   } p-2 bg-[#121212] rounded-full`}

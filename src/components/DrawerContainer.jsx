@@ -17,7 +17,7 @@ import LogoType from "./LogoType";
 import getNumberOfBooks from "../functions/getNumberOfBooks";
 import { formatNumber } from "../functions/formatNumber";
 import { getUserSaves } from "../functions/getUserSaves";
-function DrawerContainer({ setIsDrawerShow, showClose = true }) {
+function DrawerContainer({ setIsDrawerShow, showClose = true, ActionLogout }) {
   const nav = useNavigate();
   const [isUser, setIsUser] = useState(false);
   const { userData } = useContext(MainContext);
@@ -117,7 +117,7 @@ function DrawerContainer({ setIsDrawerShow, showClose = true }) {
             </div>
           )}
           <div
-            onClick={logout}
+            onClick={ActionLogout}
             className={`p-4 mx-4 flex active:scale-95 justify-end items-center space-x-2 px-4 rounded-full bg-[#111]`}
           >
             <div className={`md:text-base  text-sm`}>دەرکەفتن ژ هژمارێ</div>
