@@ -13,6 +13,7 @@ import LikeButton from "../components/LikeButton";
 import SaveButton from "../components/SaveButton";
 import HandleStar from "../components/HandleStar";
 import Modal from "../components/Modal";
+import { isEnglishName } from "../functions/isEnglish";
 
 function Details() {
   const location = useLocation();
@@ -33,9 +34,7 @@ function Details() {
   }, [postData]);
   async function handlePostComment() {
     const isVerifyEmail = firebase.auth().currentUser.emailVerified;
-    if (isVerifyEmail) {
-      PostCommemt(postData.id, setMsg, msg);
-    } else {
+    if (!isVerifyEmail) {
       setModalMsg(
         "یا پێتڤیە تو ئیمیڵی خو پشت راستبکە د جهێ نامێت جیمێلی دا پاشی تو دێ شی کومێنتا بەلاڤکەی"
       );
@@ -44,12 +43,24 @@ function Details() {
       try {
         await firebase.auth().currentUser.sendEmailVerification();
       } catch (error) {}
+      return;
     }
+    if (isEnglishName(msg)) {
+      setModalMsg("کومێنتا خو ب کوردی بنڤیسە");
+      setShowModal(true);
+      setMsg("");
+      return;
+    }
+    PostCommemt(postData.id, setMsg, msg);
   }
   return (
-    <div className={`h-full w-full `}>
+    <div className={`h-full w-full md:text-base text-sm`}>
       <Modal isShow={showModal} onCloseAction={setShowModal} msg={modalMsg} />
-      <Header actionToggle={setIsDrawerShow} isDrawerShow={isDrawerShow} />
+      <Header
+        showToggle={false}
+        actionToggle={setIsDrawerShow}
+        isDrawerShow={isDrawerShow}
+      />
       <div className={` lg:space-y-0 space-y-3   w-full my-4`}>
         <div
           className={`bg-black rounded-3xl space-y-4 mx-4 p-4 lg:w-[65%]  h-full`}
@@ -154,9 +165,9 @@ function Details() {
               <div className={`flex justify-end `}>
                 <div
                   onClick={handlePostComment}
-                  className={`inline-block active:scale-95 ${
+                  className={`inline-block cursor-pointer active:scale-95 ${
                     !msg && "pointer-events-none"
-                  } p-2 bg-[#121212] rounded-full`}
+                  } py-2 px-6 bg-[#121212] rounded-full`}
                 >
                   <IoSend />
                 </div>

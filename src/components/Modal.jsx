@@ -3,7 +3,7 @@ import { AiFillCloseCircle } from "react-icons/ai";
 function Modal({ msg, isShow, onCloseAction }) {
   return (
     <div
-      className={`bg-[rgba(0,0,0,.9)] md:text-base text-sm z-10 absolute inset-0 justify-center items-center ${
+      className={`bg-[rgba(0,0,0,.9)] md:text-base text-sm z-10 fixed inset-0 justify-center items-center ${
         isShow ? "flex" : "hidden"
       }`}
     >

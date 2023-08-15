@@ -4,7 +4,7 @@ import { AiFillCloseCircle } from "react-icons/ai";
 function ConfirmationModal({ isShow, YesAction, CancleAction, title }) {
   return (
     <div
-      className={`absolute md:text-base text-sm inset-0 z-20 bg-[rgba(0,0,0,.9)]  justify-center items-center ${
+      className={`fixed md:text-base text-sm inset-0 z-20 bg-[rgba(0,0,0,.9)]  justify-center items-center ${
         isShow ? "flex" : "hidden"
       }`}
     >
