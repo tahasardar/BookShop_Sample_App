@@ -120,7 +120,7 @@ function Login() {
           onClick={() => {
             nav("/change_password");
           }}
-          className={`active:scale-90  `}
+          className={`active:scale-90  cursor-pointer`}
         >
           من پاسورد یێ ژبیرکری؟
         </div>

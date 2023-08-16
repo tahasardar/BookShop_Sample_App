@@ -75,7 +75,7 @@ function DrawerContainer({ setIsDrawerShow, showClose = true, ActionLogout }) {
                 width: 70,
                 height: 70,
               }}
-              className={` rounded-full border border-[rgba(255,255,255,0.5)]`}
+              className={` rounded-full object-cover border border-[rgba(255,255,255,0.5)]`}
               src={userData.img}
               alt="taha"
             />

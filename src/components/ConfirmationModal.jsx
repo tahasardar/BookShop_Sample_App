@@ -4,15 +4,15 @@ import { AiFillCloseCircle } from "react-icons/ai";
 function ConfirmationModal({ isShow, YesAction, CancleAction, title }) {
   return (
     <div
-      className={`fixed md:text-base text-sm inset-0 z-20 bg-[rgba(0,0,0,.9)]  justify-center items-center ${
+      className={`fixed md:text-base text-sm inset-0 z-20 backdrop-blur-3xl  justify-center items-center ${
         isShow ? "flex" : "hidden"
       }`}
     >
       <div className={`bg-[#222] space-y-4 p-2 rounded-2xl`}>
         <div onClick={() => CancleAction(false)}>
-          <AiFillCloseCircle className={`cursor-pointer`} size={25} />
+          <AiFillCloseCircle className={`cursor-pointer`} size={20} />
         </div>
-        <div className={`px-2 text-center`}>{title}</div>
+        <div className={`px-4 text-center py-2`}>{title}</div>
         <div className={`flex justify-evenly space-x-2 items-center `}>
           <div
             onClick={() => CancleAction(false)}

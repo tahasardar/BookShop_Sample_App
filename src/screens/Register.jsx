@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useLayoutEffect, useState } from "react";
+import React, { memo, useEffect, useState } from "react";
 import Input from "../components/Input";
 import { BsFillPersonFill } from "react-icons/bs";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
@@ -9,7 +9,6 @@ import { useNavigate } from "react-router-dom";
 import Modal from "../components/Modal";
 import Loading from "../components/Loading";
 import { isEnglishName } from "../functions/isEnglish";
-import { removeAllSymbols } from "../functions/removeallsymobls";
 function Register() {
   const [fullname, setFullname] = useState("");
   const [email, setEmail] = useState("");
@@ -117,114 +116,135 @@ function Register() {
     }
   }
   return (
-    <div className={`flex flex-col lg:mx-52 space-y-3 m-6`}>
-      <Loading isShow={showLoading} />
-      <Modal isShow={showModal} onCloseAction={setShowModal} msg={msg} />
-      <div className={`md:text-2xl text-lg text-center`}>تومارکرن</div>
-      <div className={`w-full flex items-center justify-center`}>
-        <img
-          className={`rounded-full border h-32 w-32`}
-          src={previewImgUrl}
-          alt=""
-        />
-      </div>
-      <Input
-        type={"text"}
-        setOnChange={setFullname}
-        icon={<BsFillPersonFill size={20} />}
-        placeholder={"ناڤێ تە یێ دوو قولی بکوردی"}
-      />
-      <Input
-        type={"email"}
-        setOnChange={setEmail}
-        icon={<MdEmail size={20} />}
-        placeholder={"ئێمێل"}
-      />
-      <Input
-        type={type}
-        setOnChange={setPassword}
-        eyeIcon={
-          <div onClick={toggelPassword}>
-            {isSecure ? (
-              <AiFillEye size={20} />
-            ) : (
-              <AiFillEyeInvisible size={20} />
-            )}
-          </div>
-        }
-        icon={<MdOutlinePassword size={20} />}
-        placeholder={"پاسوردەکی دروستبکە"}
-      />
-      <select
-        placeholder="کارێ تە چیە"
-        onChange={(e) => setAccountType(e.target.value)}
-        className={`bg-[#222] focus:outline-0 py-2 px-4 rounded-full`}
+    <div className={``}>
+      <div
+        className={`md:text-xl text-lg m-0 sticky
+         top-0 text-right  p-2 w-full`}
       >
-        <option>کارێ تە چیە؟</option>
-        <option>نڤیسەر</option>
-        <option>وەرگێر</option>
-        <option>خواندەڤان</option>
-        <option>پەرتووک فروش</option>
-      </select>
-      <div className={``}>
-        <div class="flex items-center justify-center w-full">
-          <label
-            for="dropzone-file"
-            class="flex flex-col items-center justify-center w-full h-32 border-2  border-dashed rounded-lg cursor-pointer  hover:bg-bray-800 bg-gray-700 hover:bg-gray-100 border-gray-600 hover:border-gray-500 "
+        <div
+          className={`flex md:text-base text-sm items-center space-x-3 justify-end`}
+        >
+          <div
+            onClick={() => nav("/login")}
+            className={`bg-[#222] hover:bg-black cursor-pointer px-6 py-2 rounded-full`}
           >
-            <div class="flex flex-col items-center justify-center pt-5 pb-6">
-              <svg
-                class="w-8 h-8 mb-4 text-gray-500 "
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 20 16"
-              >
-                <path
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
-                />
-              </svg>
-              <p class="mb-2 text-sm  text-gray-400">
-                <span class="font-semibold">وێنەکێ خو چارگوشە</span> بدانە
-              </p>
-              <p class="text-xs  text-gray-400">
-                SVG, PNG, JPG or GIF (MAX. 800x400px)
-              </p>
-            </div>
-            <input
-              id="dropzone-file"
-              accept="image/*"
-              type="file"
-              onChange={async (e) => {
-                try {
-                  const file = e.target.files[0];
-                  if (!file.type.startsWith("image/")) {
-                    alert("only support image");
-                    return;
-                  }
-                  setPreviewImgUrl(URL.createObjectURL(file));
-                  setTarget(e);
-                } catch (error) {
-                  setTarget();
-                  setPreviewImgUrl("https://i.ibb.co/vPHqR8d/profile-user.png");
-                }
-              }}
-              class="hidden"
-            />
-          </label>
+            چوونە ژوور
+          </div>
         </div>
       </div>
       <div
-        onClick={handleRegister}
-        className={`p-2 rounded-full ${
-          disable && "pointer-events-none"
-        } active:scale-95 cursor-pointer select-none text-black text-center bg-white `}
+        className={`flex flex-col md:text-base text-sm lg:mx-52 mx-4 space-y-3`}
       >
-        تومارکرن
+        <Loading isShow={showLoading} />
+        <Modal isShow={showModal} onCloseAction={setShowModal} msg={msg} />
+        <div className={`w-full flex items-center justify-center`}>
+          <img
+            className={`rounded-full object-cover border h-32 w-32`}
+            src={previewImgUrl}
+            alt=""
+          />
+        </div>
+        <Input
+          type={"text"}
+          setOnChange={setFullname}
+          icon={<BsFillPersonFill size={20} />}
+          placeholder={"ناڤێ تە یێ دوو قولی بکوردی"}
+        />
+        <Input
+          type={"email"}
+          setOnChange={setEmail}
+          icon={<MdEmail size={20} />}
+          placeholder={"ئێمێل"}
+        />
+        <Input
+          type={type}
+          setOnChange={setPassword}
+          eyeIcon={
+            <div onClick={toggelPassword}>
+              {isSecure ? (
+                <AiFillEye size={20} />
+              ) : (
+                <AiFillEyeInvisible size={20} />
+              )}
+            </div>
+          }
+          icon={<MdOutlinePassword size={20} />}
+          placeholder={"پاسوردەکی دروستبکە"}
+        />
+        <select
+          placeholder="کارێ تە چیە"
+          onChange={(e) => setAccountType(e.target.value)}
+          class={`py-3 appearance-none focus:outline-0 px-4 pr-9 block w-full bg-[#222] rounded-full`}
+        >
+          <option selected>کارێ تە چیە؟</option>
+          <option>نڤیسەر</option>
+          <option>وەرگێر</option>
+          <option>خواندەڤان</option>
+          <option>پەرتووک فروش</option>
+        </select>
+
+        <div className={``}>
+          <div class="flex items-center justify-center w-full">
+            <label
+              for="dropzone-file"
+              class="flex flex-col items-center justify-center w-full h-32 border-2  border-dashed rounded-lg cursor-pointer  hover:bg-bray-800 bg-gray-700 hover:bg-gray-100 border-gray-600 hover:border-gray-500 "
+            >
+              <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                <svg
+                  class="w-8 h-8 mb-4 text-gray-500 "
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 20 16"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                  />
+                </svg>
+                <p class="mb-2 text-sm  text-gray-400">
+                  <span class="font-semibold">وێنەکێ خو یێ چارگوشە</span> بدانە
+                </p>
+                <p class="text-xs  text-gray-400">
+                  PNG, JPG (MAX. 1000x1000px)
+                </p>
+              </div>
+              <input
+                id="dropzone-file"
+                accept="image/*"
+                type="file"
+                onChange={async (e) => {
+                  try {
+                    const file = e.target.files[0];
+                    if (!file.type.startsWith("image/")) {
+                      alert("only support image");
+                      return;
+                    }
+                    setPreviewImgUrl(URL.createObjectURL(file));
+                    setTarget(e);
+                  } catch (error) {
+                    setTarget();
+                    setPreviewImgUrl(
+                      "https://i.ibb.co/vPHqR8d/profile-user.png"
+                    );
+                  }
+                }}
+                class="hidden"
+              />
+            </label>
+          </div>
+        </div>
+        <div
+          onClick={handleRegister}
+          className={`p-2 rounded-full ${
+            disable && "pointer-events-none"
+          } active:scale-95 cursor-pointer select-none text-black text-center bg-white `}
+        >
+          تومارکرن
+        </div>
       </div>
     </div>
   );

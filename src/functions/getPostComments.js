@@ -6,7 +6,6 @@ export async function getPostComment(setcommentData, postId) {
     .collection("posts")
     .doc(postId)
     .collection("comments")
-    .limit(5)
     .orderBy("timestamp", "desc")
     .onSnapshot((snapshot) => {
       const fetchedData = snapshot.docs.map((doc) => {

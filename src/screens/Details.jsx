@@ -14,6 +14,7 @@ import SaveButton from "../components/SaveButton";
 import HandleStar from "../components/HandleStar";
 import Modal from "../components/Modal";
 import { isEnglishName } from "../functions/isEnglish";
+import CommentModal from "../components/CommentModal";
 
 function Details() {
   const location = useLocation();

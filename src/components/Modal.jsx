@@ -3,7 +3,7 @@ import { AiFillCloseCircle } from "react-icons/ai";
 function Modal({ msg, isShow, onCloseAction }) {
   return (
     <div
-      className={`bg-[rgba(0,0,0,.9)] md:text-base text-sm z-10 fixed inset-0 justify-center items-center ${
+      className={`backdrop-blur-3xl md:text-base text-sm z-10 fixed inset-0 justify-center items-center ${
         isShow ? "flex" : "hidden"
       }`}
     >
@@ -14,7 +14,7 @@ function Modal({ msg, isShow, onCloseAction }) {
           }}
           className={` inline-block  flex-row justify-between items-center`}
         >
-          <AiFillCloseCircle className={`cursor-pointer`} size={25} />
+          <AiFillCloseCircle className={`cursor-pointer`} size={20} />
         </div>
         <div
           className={`text-red-500 text-center bg-black py-2 rounded-full m-2 px-4`}

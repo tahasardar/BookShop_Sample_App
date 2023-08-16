@@ -1,10 +1,10 @@
-import React, { useContext } from "react";
+import React, { memo, useContext } from "react";
 import { IoLibrary } from "react-icons/io5";
 import { MdOutlineTranslate } from "react-icons/md";
 import { RiEdit2Fill } from "react-icons/ri";
 import { BiSolidBookReader } from "react-icons/bi";
 import { MainContext } from "../context/mainContext";
-export default function LogoType({ size, type }) {
+function LogoType({ size, type }) {
   switch (type) {
     case "نڤیسەر":
       return <RiEdit2Fill size={size} />;
@@ -19,3 +19,4 @@ export default function LogoType({ size, type }) {
       return <div></div>;
   }
 }
+export default memo(LogoType);
