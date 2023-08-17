@@ -52,7 +52,7 @@ function BookCard({ title, author, img, id, genre, timestamp }) {
   return (
     <div
       onClick={() => nav(`/book_details?id=${id}`)}
-      className={`flex rounded-3xl cursor-pointer bg-black items-center justify-between`}
+      className={`flex  rounded-3xl  cursor-pointer bg-black items-center justify-between`}
     >
       <div
         className={` h-[90%] p-2 mx-2 rounded-full flex flex-col justify-between`}

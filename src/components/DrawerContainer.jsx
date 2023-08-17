@@ -36,7 +36,9 @@ function DrawerContainer({ setIsDrawerShow, showClose = true, ActionLogout }) {
     getNumberOfBooks(setNumberOfBooks);
     getUserSaves(userData?.id, setNumberOfSaves);
   }, [isUser]);
-
+  function goToProfile() {
+    nav(`/profile?userId=${userData.id}`);
+  }
   return (
     <div
       onClick={() => {}}
@@ -54,13 +56,16 @@ function DrawerContainer({ setIsDrawerShow, showClose = true, ActionLogout }) {
       )}
       {isUser && userData && (
         <div className={`${showClose ? "mt-[70px]" : "mt-[10px]"} space-y-3 `}>
-          <div className={`bg-[#111] mx-4 justify-end flex  rounded-full p-2`}>
+          <div
+            onClick={goToProfile}
+            className={`bg-[#111] active:scale-95 cursor-pointer mx-4 justify-end flex  rounded-full p-2`}
+          >
             <div
-              className={`text-right truncate overflow-hidden whitespace-nowrap mr-2 text-white  grid place-items-center capitalize`}
+              className={`text-right truncate overflow-hidden whitespace-nowrap mr-2 text-white  grid place-items-center`}
             >
               <div className={`space-y-2`}>
                 <div className={`flex justify-end items-center space-x-2`}>
-                  <LogoType type={userData.type} size={20} />
+                  <LogoType type={userData.type} size={15} />
                   <div className={`md:text-base text-sm`}>
                     {userData.fullname}
                   </div>

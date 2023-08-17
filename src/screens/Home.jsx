@@ -11,32 +11,18 @@ import DrawerContainer from "../components/DrawerContainer";
 import Footer from "../components/Footer";
 import ConfirmationModal from "../components/ConfirmationModal";
 import { logout } from "../functions/logout";
+import { getBooks } from "../functions/getBooks";
 function Home() {
   const [isDrawerShow, setIsDrawerShow] = useState(false);
   const year = new Date().getFullYear();
-  const [searchData, setSearchData] = useState([]);
   const [showModal, setShowModal] = useState(false);
+  const [searchData, setSearchData] = useState([]);
   const [mainData, setMainData] = useState([]);
   const [secondData, setSecondData] = useState([]);
   const [isVisible, setIsVisible] = useState(false);
   useEffect(() => {
     document.title = "پارێز";
-    const unsubscribe = firebase
-      .firestore()
-      .collection("posts")
-      .orderBy("timestamp", "desc")
-      .limit(25)
-      .onSnapshot((snapshot) => {
-        const fetchedData = snapshot.docs.map((doc) => {
-          const ID = doc.id;
-          const data = doc.data();
-          return { id: ID, ...data };
-        });
-        setMainData(fetchedData);
-        setSearchData(fetchedData);
-        setSecondData(fetchedData);
-      });
-    return () => unsubscribe();
+    getBooks(null, setMainData, setSearchData, setSecondData);
   }, []);
   useEffect(() => {
     const handleScroll = () => {
